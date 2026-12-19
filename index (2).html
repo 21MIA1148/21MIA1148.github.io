@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dillibabu G – Data Analytics & Machine Learning</title>
+<meta name="claude:search" content="Personal portfolio of Dillibabu G, a data analytics and machine learning graduate from VIT Chennai. Browse projects, internships, skills, education and contact links. Light and dark layout with an animated gradient and data-network background and a bar chart of project results, similar to a developer resume site. Includes data annotation experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f4f8;--surface:#fff;--ink:#14213d;--muted:#55627a;--line:#d5dce8;--accent:#2b59ff;--warm:#e8912d;--bar:#dfe6f3;--b1:rgba(43,89,255,.24);--b2:rgba(232,145,45,.22);--b3:rgba(40,190,170,.20);--dot:rgba(20,33,61,.20);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--surface:#16213a;--ink:#e8eef9;--muted:#9aa8c2;--line:#27334f;--accent:#7a9bff;--warm:#f0a95a;--bar:#22304d;--b1:rgba(122,155,255,.24);--b2:rgba(240,169,90,.15);--b3:rgba(60,200,180,.15);--dot:rgba(232,238,249,.16);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1626;--surface:#16213a;--ink:#e8eef9;--muted:#9aa8c2;--line:#27334f;--accent:#7a9bff;--warm:#f0a95a;--bar:#22304d;--b1:rgba(122,155,255,.24);--b2:rgba(240,169,90,.15);--b3:rgba(60,200,180,.15);--dot:rgba(232,238,249,.16);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 18% 22%,var(--b1),transparent 70%),radial-gradient(35% 40% at 82% 18%,var(--b2),transparent 70%),radial-gradient(42% 42% at 62% 88%,var(--b3),transparent 70%);animation:drift 20s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(var(--dot) 1.2px,transparent 1.7px);background-size:26px 26px;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 95%);mask-image:linear-gradient(to bottom,#000 30%,transparent 95%)}
+@keyframes drift{to{transform:translate3d(5%,4%,0) rotate(8deg) scale(1.12)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.chart{animation:float 7s ease-in-out infinite}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;line-height:1.12;margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.nav strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.1rem}
+.nav nav{display:flex;gap:18px;overflow-x:auto}
+.nav nav a{color:var(--muted);text-decoration:none;font-size:.93rem;white-space:nowrap}
+.nav nav a:hover{color:var(--ink)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+.hero{padding:64px 0 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;letter-spacing:-.025em}
+.hero .role{font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;font-weight:500;color:var(--accent);margin:14px 0 18px}
+.hero p{color:var(--muted);max-width:52ch;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:500}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--accent)}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.chart h2{font-size:1.05rem;margin-bottom:4px}
+.chart small{color:var(--muted)}
+.row{margin-top:14px}
+.row .l{display:flex;justify-content:space-between;font-size:.88rem;gap:10px}
+.row .l b{font-weight:500}
+.track{height:12px;background:var(--bar);border-radius:3px;margin-top:5px;overflow:hidden}
+.fill{height:100%;background:var(--accent);width:0;transition:width .9s ease}
+.fill.w{background:var(--warm)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:1.9rem;margin-bottom:24px}
+.proj{display:grid;grid-template-columns:1fr 230px;gap:6px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
+.proj:first-of-type{padding-top:0}
+.proj h3{font-size:1.2rem}
+.proj .tech{color:var(--accent);font-size:.88rem;margin:2px 0 6px}
+.proj ul{margin:0;padding-left:18px;color:var(--muted);font-size:.95rem}
+.proj .m{text-align:right;font-family:"Bricolage Grotesque",sans-serif;font-size:3.8rem;font-weight:800;line-height:1;color:var(--accent);letter-spacing:-.03em}
+.proj .m span{display:block;font:500 1rem "IBM Plex Sans",sans-serif;color:var(--ink);letter-spacing:0;margin-top:6px}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:24px}
+.tl .it{position:relative;margin-bottom:28px}
+.tl .it::before{content:"";position:absolute;left:-31px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl h3{font-size:1.15rem}
+.tl .d{color:var(--muted);font-size:.88rem}
+.tl ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.95rem}
+.sk{display:grid;grid-template-columns:170px 1fr;gap:6px 24px;border-top:1px solid var(--line);padding:12px 0}
+.sk b{font-weight:500}
+.sk span{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.two h2{margin-bottom:18px}
+.ed{margin-bottom:18px}.ed b{display:block}.ed span{color:var(--muted);font-size:.92rem}
+.contact p{max-width:55ch;color:var(--muted);margin-top:0}
+.contact .big{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.3rem,4vw,2.2rem);font-weight:700;word-break:break-all}
+footer{padding:28px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+@media (max-width:760px){.hero,.two{grid-template-columns:1fr}.hero{padding-top:40px}.proj{grid-template-columns:1fr}.proj .m{text-align:left;order:-1;font-size:2.8rem}.sk{grid-template-columns:1fr}.nav nav{display:none}}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}body::before,.chart{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<header class="nav"><div class="wrap"><strong>Dillibabu G</strong>
+<nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<button id="theme" type="button" aria-label="Switch light or dark theme">Theme</button></div></header>
+
+<main>
+<div class="wrap hero">
+<div>
+<h1>Dillibabu G</h1>
+<div class="role">Data Analytics & Machine Learning</div>
+<p>I turn messy data into models and dashboards people can use. Recent Integrated M.Tech graduate (Computer Science & Business Analytics) from VIT Chennai, with hands-on work in forecasting, computer vision, and retrieval systems built on PyTorch, TensorFlow, SQL, and PySpark.</p>
+<div class="btns">
+<a class="btn main" href="#projects">See my projects</a>
+<a class="btn" href="https://github.com/21MIA1148" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/dilli-babu-8ba387305/" target="_blank" rel="noopener">LinkedIn</a>
+</div></div>
+<div class="chart" role="img" aria-label="Bar chart of results from six projects and internships">
+<h2>Results from my work</h2><small>Percent, taken from my projects and internships</small>
+<div class="row"><div class="l"><b>Attendance system accuracy</b><span>92%</span></div><div class="track"><div class="fill" data-w="92"></div></div></div>
+<div class="row"><div class="l"><b>Bitcoin forecast accuracy</b><span>85%</span></div><div class="track"><div class="fill" data-w="85"></div></div></div>
+<div class="row"><div class="l"><b>Internship model accuracy</b><span>85%</span></div><div class="track"><div class="fill" data-w="85"></div></div></div>
+<div class="row"><div class="l"><b>Search latency reduced</b><span>46%</span></div><div class="track"><div class="fill w" data-w="46"></div></div></div>
+<div class="row"><div class="l"><b>Search speed increase</b><span>30%</span></div><div class="track"><div class="fill w" data-w="30"></div></div></div>
+<div class="row"><div class="l"><b>Recommender accuracy gain</b><span>15%</span></div><div class="track"><div class="fill w" data-w="15"></div></div></div>
+</div>
+</div>
+
+<section id="projects"><div class="wrap"><h2>Projects</h2>
+<div class="proj"><div><h3>RAG-Based Enterprise Search Bot</h3><div class="tech">LLM, ChromaDB, FastAPI, React</div><ul><li>Built a retrieval pipeline with text embeddings for context-aware document search.</li><li>FastAPI backend and React dashboard serving 485 users per week.</li></ul></div><div class="m">46%<span>lower latency</span></div></div>
+<div class="proj"><div><h3>Portable Smart Attendance System</h3><div class="tech">CNN, GAN, OpenCV, Raspberry Pi</div><ul><li>Face recognition with GAN-augmented training data, running on an edge device.</li><li>Cut edge inference latency by 75 ms and tracked unknown faces.</li></ul></div><div class="m">92%<span>accuracy</span></div></div>
+<div class="proj"><div><h3>AI-Driven Bitcoin Price Prediction</h3><div class="tech">LSTM, RNN, PSO, GWO, PyTorch, Flask</div><ul><li>Time-series forecasting model with custom PyTorch training loops.</li><li>Tuned with Particle Swarm and Grey Wolf optimizers, served through a Flask API.</li></ul></div><div class="m">85%<span>accuracy</span></div></div>
+<div class="proj"><div><h3>Big Data Product Recommendation Engine</h3><div class="tech">PySpark, distributed ML, Node.js</div><ul><li>Recommendation system on large datasets, benchmarked Python against PySpark.</li><li>Node.js API feeds recommendations to frontend dashboards.</li></ul></div><div class="m">15%<span>higher accuracy</span></div></div>
+<div class="proj"><div><h3>Egocentric Video Processing Pipeline</h3><div class="tech">Spatial-temporal CNN, PyTorch</div><ul><li>Hand-object interaction detection and tracking on first-person video.</li><li>Annotated, preprocessed, and benchmarked inference latency.</li></ul></div><div class="m">38 hrs<span>video processed</span></div></div>
+<div class="proj"><div><h3>Integrated Crop Yield Prediction System</h3><div class="tech">R, regression, dashboards</div><ul><li>Region-wise yield forecasting with interactive dashboards for agricultural trends.</li><li>Led the team on EDA, statistical regression, and dashboard design.</li></ul></div><div class="m">R + ML<span>forecasts + dashboards</span></div></div>
+<div class="proj"><div><h3>Epigenetic Age Prediction & Cervical Cancer Detection</h3><div class="tech">LSTM, Random Forest, XGBoost, LASSO</div><ul><li>Models on blood DNA methylation data to predict biological age and find cancer-linked patterns.</li><li>Mentored junior students on model selection and feature engineering.</li></ul></div><div class="m">4<span>model families</span></div></div>
+</div></section>
+
+<section id="experience"><div class="wrap"><h2>Experience</h2>
+<div class="tl">
+<div class="it"><h3>Data Annotator Intern, Scry AI</h3><div class="d">Aug – Oct (3 months)</div><ul><li>Labeled and annotated image datasets used to train machine learning and deep learning models.</li><li>Checked labels for accuracy and quality before the data went into training.</li><li>Worked on the data preparation side of ML projects.</li></ul></div>
+<div class="it"><h3>Machine Learning Intern, Info AidTech</h3><div class="d">Aug 2023 – Sep 2023</div><ul><li>Built CNN models for predictive analytics, reaching 85% accuracy.</li><li>Handled preprocessing, feature engineering, training, evaluation, and tuning; cut processing time by 75%.</li><li>Delivered 3 ML pipelines in Python (Pandas, NumPy, Scikit-learn, TensorFlow) and improved inference latency by 14%.</li></ul></div>
+<div class="it"><h3>Data Science Intern, CodSoft</h3><div class="d">Sep 2023 – Oct 2023</div><ul><li>Developed CNN models for image classification, object detection, and prediction.</li><li>Ran EDA and feature selection, then improved accuracy through feature engineering.</li><li>Wrote custom deep learning training loops to track convergence and metrics.</li></ul></div>
+</div></div></section>
+
+<section id="skills"><div class="wrap"><h2>Skills</h2>
+<div class="sk"><b>Data & analytics</b><span>SQL, Power BI, Tableau, EDA, Data Annotation, Image Labeling, Label Quality Checks, Statistical Forecasting, Regression, Classification, Feature Engineering</span></div>
+<div class="sk"><b>Programming</b><span>Python, SQL, PySpark, JavaScript, Java, R</span></div>
+<div class="sk"><b>Machine learning</b><span>PyTorch, TensorFlow, Scikit-learn, Hyperparameter Tuning, Model Optimization</span></div>
+<div class="sk"><b>Computer vision</b><span>CNN, GAN, LSTM, OpenCV, MediaPipe, OCR, Object Detection, Tracking</span></div>
+<div class="sk"><b>LLM & RAG</b><span>RAG Pipelines, Text Embeddings, Pinecone, ChromaDB, Semantic Search</span></div>
+<div class="sk"><b>Backend & cloud</b><span>FastAPI, Flask, Node.js, Express, REST APIs, Docker, AWS S3, Google Cloud, Hadoop, Git</span></div>
+<div class="sk"><b>Languages</b><span>English, Telugu, Tamil</span></div>
+</div></section>
+
+<section id="education"><div class="wrap two">
+<div><h2>Education</h2>
+<div class="ed"><b>Vellore Institute of Technology, Chennai</b><span>Integrated M.Tech, Computer Science & Business Analytics<br>2021 – 2026, CGPA 8.0/10</span></div>
+<div class="ed"><b>Narayana Junior College, Renigunta</b><span>Intermediate, 2020 – 2021, 87.5%</span></div>
+<div class="ed"><b>Sri Saraswathi Vignana Mandir, Nagari</b><span>Secondary, 2018 – 2019, 95%</span></div></div>
+<div><h2>Certifications</h2>
+<div class="ed"><b>Google Data Analytics Professional Certificate</b><span>Google / Coursera, 2023</span></div>
+<div class="ed"><b>Google Cloud Foundations Certification</b><span>Google, 2023</span></div>
+<div class="ed"><b>Microsoft Learn Student Ambassador (Beta)</b><span>Microsoft, 2023</span></div>
+<div class="ed"><b>Machine Learning with Python</b><span>Udemy, 2023</span></div>
+<div class="ed"><b>Java Programming Masterclass</b><span>Udemy, 2026</span></div></div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap"><h2>Contact</h2>
+<p>Open to data analytics and machine learning roles. Write to me and I will reply.</p>
+<p><a class="big" href="mailto:gandikotadillibabu2003@gmail.com">gandikotadillibabu2003@gmail.com</a></p>
+<div class="btns"><a class="btn main" href="tel:+918555993912">+91-8555993912</a><a class="btn" href="https://www.linkedin.com/in/dilli-babu-8ba387305/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/21MIA1148" target="_blank" rel="noopener">GitHub</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Dillibabu G</div></footer>
+<script>
+(function(){
+var r=document.documentElement,b=document.getElementById('theme');
+b.addEventListener('click',function(){
+var dark=r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+r.setAttribute('data-theme',dark?'light':'dark');});
+function go(){document.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%';});}
+requestAnimationFrame(function(){setTimeout(go,150);});
+var c=document.getElementById('net'),x=c.getContext('2d'),W,H,P=[],m={x:-999,y:-999},still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){var d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);var n=Math.min(70,Math.floor(W*H/18000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1.5+Math.random()*2});}
+function col(n){return getComputedStyle(r).getPropertyValue(n).trim();}
+function draw(){
+var a=col('--accent'),w=col('--warm');
+x.clearRect(0,0,W,H);
+for(var i=0;i<P.length;i++){var p=P[i];
+if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
+for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
+if(d<130){x.globalAlpha=(1-d/130)*.35;x.strokeStyle=a;x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();}}
+var mx=p.x-m.x,my=p.y-m.y,md=Math.sqrt(mx*mx+my*my);
+if(md<160){x.globalAlpha=(1-md/160)*.6;x.strokeStyle=w;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(m.x,m.y);x.stroke();}
+x.globalAlpha=.8;x.fillStyle=i%5===0?w:a;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill();}
+x.globalAlpha=1;
+if(!still)requestAnimationFrame(draw);}
+addEventListener('resize',function(){size();if(still)draw();});
+addEventListener('pointermove',function(e){m.x=e.clientX;m.y=e.clientY;});
+size();draw();
+})();
+</script>
+</body>
+</html>
